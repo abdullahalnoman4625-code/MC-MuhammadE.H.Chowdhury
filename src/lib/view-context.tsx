@@ -27,7 +27,8 @@ export type ViewName =
   | "grants"
   | "academic-service"
   | "cv"
-  | "contact";
+  | "contact"
+  | "timeline";
 
 interface ViewContextValue {
   view: ViewName;
@@ -48,6 +49,7 @@ const VALID_VIEWS: ViewName[] = [
   "academic-service",
   "cv",
   "contact",
+  "timeline",
 ];
 
 function parseHash(): ViewName {
@@ -147,6 +149,11 @@ export const moreMenuGroups: MoreMenuGroup[] = [
         id: "academic-service",
         label: "Academic Service",
         description: "Editorial positions and memberships",
+      },
+      {
+        id: "timeline",
+        label: "Academic Journey",
+        description: "Education and career timeline",
       },
     ],
   },
