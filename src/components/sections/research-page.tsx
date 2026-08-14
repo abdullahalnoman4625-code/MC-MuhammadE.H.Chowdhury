@@ -19,12 +19,12 @@ function getIcon(name: string) {
 }
 
 const categoryColors: Record<string, string> = {
-  biomedical: "text-chart-4 border-chart-4/30 bg-chart-4/10",
-  ai: "text-scientific border-scientific/30 bg-scientific-muted",
-  signal: "text-chart-2 border-chart-2/30 bg-chart-2/10",
-  imaging: "text-chart-5 border-chart-5/30 bg-chart-5/10",
+  biomedical: "text-teal border-teal/30 bg-teal/10",
+  ai: "text-cyan border-cyan/30 bg-cyan/10",
+  signal: "text-navy border-navy/25 bg-navy/8",
+  imaging: "text-gold border-gold/30 bg-gold/10",
   hardware: "text-maroon border-maroon/30 bg-maroon/10",
-  modelling: "text-chart-3 border-chart-3/30 bg-chart-3/10",
+  modelling: "text-teal border-teal/30 bg-teal/10",
 };
 
 export function ResearchPage() {
@@ -33,35 +33,35 @@ export function ResearchPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line py-16 sm:py-20">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-grid-faint opacity-50" />
+      <section className="bg-section-navy relative overflow-hidden border-b border-line-inverse py-16 sm:py-20">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-grid-faint-inverse opacity-50" />
           <div
-            className="absolute inset-x-0 top-0 h-[400px]"
+            className="absolute -right-32 top-0 h-[500px] w-[500px] rounded-full opacity-25 blur-3xl"
             style={{
               background:
-                "radial-gradient(ellipse 80% 60% at 50% 0%, hsl(var(--scientific) / 0.08), transparent 70%)",
+                "radial-gradient(circle, oklch(0.42 0.05 185 / 0.5), transparent 70%)",
             }}
           />
         </div>
-        <div className="container-editorial">
+        <div className="container-editorial relative">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Reveal>
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-scientific">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
                   Research · Programme Overview
                 </span>
               </Reveal>
               <Reveal delay={0.05}>
-                <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tightest text-foreground sm:text-5xl lg:text-6xl">
+                <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tightest text-ink-inverse sm:text-5xl lg:text-6xl">
                   Engineering at the convergence of{" "}
-                  <span className="text-ink-gradient">
+                  <span className="text-light-gradient">
                     biomedicine, intelligence, and signal.
                   </span>
                 </h1>
               </Reveal>
               <Reveal delay={0.12}>
-                <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+                <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-inverse-muted">
                   The laboratory operates on twelve verified research domains,
                   organised across six disciplinary categories. Each domain feeds
                   into publications, projects, and supervision — and each
@@ -73,7 +73,7 @@ export function ResearchPage() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Button
                     onClick={() => setView("projects")}
-                    className="h-10 rounded-full"
+                    className="h-10 rounded-full bg-cyan text-cyan-foreground hover:bg-cyan/90"
                   >
                     View Projects
                     <ArrowRight className="ml-1.5 h-4 w-4" />
@@ -81,7 +81,7 @@ export function ResearchPage() {
                   <Button
                     variant="outline"
                     onClick={() => setView("publications")}
-                    className="h-10 rounded-full"
+                    className="h-10 rounded-full border-line-inverse bg-transparent text-ink-inverse hover:bg-white/5 hover:text-ink-inverse"
                   >
                     Publications
                   </Button>
@@ -91,7 +91,7 @@ export function ResearchPage() {
 
             <Reveal delay={0.2}>
               <div className="lg:col-span-5">
-                <div className="relative overflow-hidden rounded-2xl border border-line bg-surface/40 p-6">
+                <div className="relative overflow-hidden rounded-2xl border border-line-inverse bg-navy-deep/40 p-6 backdrop-blur-sm">
                   <div className="absolute inset-x-0 top-0 h-32">
                     <BioSignalCanvas
                       className="h-full w-full"
@@ -99,10 +99,11 @@ export function ResearchPage() {
                       density={1.5}
                       amplitude={0.8}
                       speed={0.5}
+                      inverse
                     />
                   </div>
                   <div className="relative mt-28 space-y-3">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-ink-inverse-muted/70">
                       At a glance
                     </p>
                     <div className="grid grid-cols-3 gap-3">
@@ -119,7 +120,7 @@ export function ResearchPage() {
       </section>
 
       {/* Full research area listing by category */}
-      <section className="border-b border-line py-20">
+      <section className="bg-section-ivory border-b border-line py-20">
         <div className="container-editorial">
           <SectionHeader
             eyebrow="Research Areas"
@@ -131,20 +132,20 @@ export function ResearchPage() {
               const areas = researchAreas.filter((a) => a.category === cat.id);
               return (
                 <Reveal key={cat.id} delay={catIdx * 0.05}>
-                  <div className="rounded-2xl border border-line bg-background p-6 sm:p-8">
+                  <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
                     <div className="flex items-baseline justify-between">
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-scientific">
+                        <p className="font-mono text-[10px] uppercase tracking-wider text-teal">
                           Category · {String(catIdx + 1).padStart(2, "0")}
                         </p>
-                        <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">
+                        <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-navy">
                           {cat.label}
                         </h3>
                         <p className="mt-1 text-[13px] text-muted-foreground">
                           {cat.description}
                         </p>
                       </div>
-                      <span className="font-mono text-2xl font-semibold tracking-tight text-foreground">
+                      <span className="font-numeric font-mono text-2xl font-semibold tracking-tight text-navy">
                         {areas.length}
                       </span>
                     </div>
@@ -154,7 +155,7 @@ export function ResearchPage() {
                         return (
                           <div
                             key={area.id}
-                            className="group rounded-xl border border-line bg-surface/40 p-4 transition-all hover:border-line-strong hover:shadow-sm"
+                            className="group rounded-xl border border-line bg-surface/60 p-4 transition-all hover:border-line-strong hover:shadow-sm"
                           >
                             <div className="flex items-start gap-3">
                               <div
@@ -178,7 +179,7 @@ export function ResearchPage() {
                               {area.keywords.slice(0, 3).map((kw) => (
                                 <span
                                   key={kw}
-                                  className="rounded-full border border-line bg-background px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground"
+                                  className="rounded-full border border-line bg-surface px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground"
                                 >
                                   {kw}
                                 </span>
@@ -201,23 +202,23 @@ export function ResearchPage() {
       <ResearchPhilosophy />
 
       {/* CTA */}
-      <section className="border-t border-line py-20">
+      <section className="bg-section-ivory border-t border-line py-20">
         <div className="container-editorial">
           <Reveal>
-            <div className="relative overflow-hidden rounded-2xl border border-line bg-foreground p-8 text-background sm:p-12">
-              <div className="absolute inset-0 bg-grid-faint opacity-20" />
+            <div className="relative overflow-hidden rounded-2xl border border-line-inverse bg-section-navy p-8 text-ink-inverse sm:p-12">
+              <div className="absolute inset-0 bg-grid-faint-inverse opacity-30" />
               <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-scientific" />
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-scientific">
+                    <Sparkles className="h-4 w-4 text-gold" />
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
                       Open to collaboration
                     </span>
                   </div>
-                  <h3 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
+                  <h3 className="mt-4 text-2xl font-semibold tracking-tight text-ink-inverse sm:text-3xl">
                     Interested in research collaboration or supervision?
                   </h3>
-                  <p className="mt-3 text-base text-background/80">
+                  <p className="mt-3 text-base text-ink-inverse-muted">
                     The laboratory welcomes inquiries from researchers, PhD and
                     M.Sc. candidates, industry partners, and academic institutions
                     worldwide.
@@ -225,9 +226,8 @@ export function ResearchPage() {
                 </div>
                 <Button
                   size="lg"
-                  variant="secondary"
+                  className="h-11 shrink-0 rounded-full bg-cyan text-cyan-foreground hover:bg-cyan/90"
                   onClick={() => setView("contact")}
-                  className="h-11 shrink-0 rounded-full"
                 >
                   Start a conversation
                   <ArrowRight className="ml-1.5 h-4 w-4" />
@@ -243,11 +243,11 @@ export function ResearchPage() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-line bg-background px-3 py-2 text-center">
-      <p className="text-2xl font-semibold tracking-tight text-foreground">
+    <div className="rounded-lg border border-line-inverse bg-navy-deep/40 px-3 py-2 text-center">
+      <p className="font-numeric text-2xl font-semibold tracking-tight text-ink-inverse">
         {value}
       </p>
-      <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+      <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-inverse-muted">
         {label}
       </p>
     </div>

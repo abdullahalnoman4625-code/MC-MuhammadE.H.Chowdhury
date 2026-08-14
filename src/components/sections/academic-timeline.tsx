@@ -21,16 +21,16 @@ const typeIcons = {
 };
 
 const typeColors = {
-  education: "text-scientific bg-scientific-muted border-scientific/30",
-  position: "text-chart-2 bg-chart-2/10 border-chart-2/30",
-  award: "text-maroon bg-maroon/10 border-maroon/30",
-  milestone: "text-chart-4 bg-chart-4/10 border-chart-4/30",
+  education: "text-teal bg-teal/10 border-teal/30",
+  position: "text-navy bg-navy/8 border-navy/25",
+  award: "text-gold bg-gold/10 border-gold/30",
+  milestone: "text-cyan bg-cyan/10 border-cyan/30",
 };
 
 export function AcademicTimeline() {
   return (
     <section
-      className="relative border-t border-line py-20 sm:py-28"
+      className="bg-section-gray relative border-y border-line py-20 sm:py-28"
       aria-labelledby="timeline-heading"
     >
       <div className="container-editorial">
@@ -60,7 +60,7 @@ export function AcademicTimeline() {
                             className={cn(
                               "relative flex h-8 w-8 items-center justify-center rounded-full border-2 bg-background sm:h-12 sm:w-12",
                               colorClass,
-                              entry.highlight && "ring-4 ring-scientific/15",
+                              entry.highlight && "ring-4 ring-gold/20",
                             )}
                           >
                             <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -70,14 +70,14 @@ export function AcademicTimeline() {
                         {/* Content */}
                         <div className="pb-2">
                           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-scientific">
+                            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-teal">
                               {entry.year}
                               {entry.endYear && entry.endYear !== entry.year
                                 ? ` – ${entry.endYear}`
                                 : ""}
                             </span>
                             {entry.highlight && (
-                              <span className="rounded-full border border-scientific/30 bg-scientific-muted px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-scientific">
+                              <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gold">
                                 Highlight
                               </span>
                             )}
@@ -110,11 +110,11 @@ export function AcademicTimeline() {
           <div className="lg:col-span-3">
             <div className="sticky top-24 space-y-4">
               <Reveal delay={0.2}>
-                <div className="rounded-xl border border-line bg-surface/40 p-5">
+                <div className="rounded-xl border border-line bg-surface p-5">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                     Career Span
                   </p>
-                  <p className="mt-2 text-3xl font-semibold tracking-tight text-foreground">
+                  <p className="mt-2 text-3xl font-semibold tracking-tight text-navy">
                     1999 – Present
                   </p>
                   <p className="mt-1 text-[12px] text-muted-foreground">
@@ -124,25 +124,25 @@ export function AcademicTimeline() {
               </Reveal>
 
               <Reveal delay={0.25}>
-                <div className="rounded-xl border border-line bg-surface/40 p-5">
+                <div className="rounded-xl border border-line bg-surface p-5">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                     Institutions
                   </p>
                   <ul className="mt-3 space-y-2 text-[13px] text-foreground/85">
                     <li className="flex items-start gap-2">
-                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-scientific" />
+                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-teal" />
                       Qatar University (current)
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-scientific" />
+                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-teal" />
                       University of Nottingham, UK
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-scientific" />
+                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-teal" />
                       University of Dhaka, Bangladesh
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-scientific" />
+                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-teal" />
                       ULAB, Bangladesh
                     </li>
                   </ul>
@@ -150,7 +150,7 @@ export function AcademicTimeline() {
               </Reveal>
 
               <Reveal delay={0.3}>
-                <div className="rounded-xl border border-line bg-surface/40 p-5">
+                <div className="rounded-xl border border-line bg-surface p-5">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                     Countries
                   </p>

@@ -15,16 +15,16 @@ import { collaboratorStats } from "@/data/collaborators";
 import { cn } from "@/lib/utils";
 
 const roleColors: Record<string, string> = {
-  "associate-editor": "text-scientific border-scientific/30 bg-scientific-muted",
-  "guest-associate-editor": "text-chart-2 border-chart-2/30 bg-chart-2/10",
-  "guest-editor": "text-maroon border-maroon/30 bg-maroon/10",
-  "review-editor": "text-chart-4 border-chart-4/30 bg-chart-4/10",
+  "associate-editor": "text-teal border-teal/30 bg-teal/10",
+  "guest-associate-editor": "text-cyan border-cyan/30 bg-cyan/10",
+  "guest-editor": "text-gold border-gold/30 bg-gold/10",
+  "review-editor": "text-navy border-navy/25 bg-navy/8",
 };
 
 export function AcademicService() {
   return (
     <section
-      className="relative border-t border-line py-20 sm:py-28"
+      className="bg-section-gray relative border-y border-line py-20 sm:py-28"
       aria-labelledby="service-heading"
     >
       <div className="container-editorial">
@@ -70,7 +70,7 @@ export function AcademicService() {
             <Reveal key={pos.id} delay={idx * 0.06}>
               <motion.div
                 whileHover={{ y: -2 }}
-                className="group relative h-full overflow-hidden rounded-xl border border-line bg-background p-5 transition-shadow hover:shadow-sm"
+                className="group relative h-full overflow-hidden rounded-xl border border-line bg-surface p-5 transition-shadow hover:shadow-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
@@ -92,8 +92,8 @@ export function AcademicService() {
                     )}
                   </div>
                   {pos.current && (
-                    <span className="flex shrink-0 items-center gap-1 rounded-full border border-scientific/30 bg-scientific-muted px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-scientific">
-                      <span className="h-1 w-1 rounded-full bg-scientific" />
+                    <span className="flex shrink-0 items-center gap-1 rounded-full border border-teal/30 bg-teal/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-teal">
+                      <span className="h-1 w-1 rounded-full bg-teal" />
                       Active
                     </span>
                   )}
@@ -117,7 +117,7 @@ export function AcademicService() {
         {/* Professional memberships + Collaborator network */}
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Reveal delay={0.3}>
-            <div className="h-full rounded-2xl border border-line bg-surface/40 p-6">
+            <div className="h-full rounded-2xl border border-line bg-surface/60 p-6">
               <h3 className="text-sm font-semibold text-foreground">
                 Professional Membership
               </h3>
@@ -125,10 +125,10 @@ export function AcademicService() {
                 {professionalMemberships.map((m) => (
                   <li
                     key={m.id}
-                    className="flex items-start gap-3 rounded-lg border border-line bg-background p-4"
+                    className="flex items-start gap-3 rounded-lg border border-line bg-surface p-4"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-scientific/30 bg-scientific-muted">
-                      <ShieldCheck className="h-4 w-4 text-scientific" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-teal/30 bg-teal/10">
+                      <ShieldCheck className="h-4 w-4 text-teal" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-foreground">
@@ -148,12 +148,12 @@ export function AcademicService() {
           </Reveal>
 
           <Reveal delay={0.35}>
-            <div className="h-full rounded-2xl border border-line bg-surface/40 p-6">
+            <div className="h-full rounded-2xl border border-line bg-surface/60 p-6">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-foreground">
                   Collaborator Network
                 </h3>
-                <span className="font-mono text-2xl font-semibold tracking-tight text-foreground">
+                <span className="font-numeric font-mono text-2xl font-semibold tracking-tight text-navy">
                   <CountUp to={collaboratorStats.total} duration={1.5} />
                 </span>
               </div>
@@ -164,10 +164,10 @@ export function AcademicService() {
                 {collaboratorStats.byRegion.map((r) => (
                   <li
                     key={r.region}
-                    className="flex items-center justify-between rounded-lg border border-line bg-background px-3 py-2"
+                    className="flex items-center justify-between rounded-lg border border-line bg-surface px-3 py-2"
                   >
                     <span className="text-[13px] text-foreground/85">{r.label}</span>
-                    <span className="font-mono text-xs font-medium text-scientific">
+                    <span className="font-mono text-xs font-medium text-teal">
                       {r.count}
                     </span>
                   </li>
@@ -193,12 +193,12 @@ function ServiceStat({
   description: string;
 }) {
   return (
-    <div className="flex flex-col gap-3 bg-background p-5 sm:p-6">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-scientific/30 bg-scientific-muted">
-        <Icon className="h-4 w-4 text-scientific" />
+    <div className="flex flex-col gap-3 bg-surface p-5 sm:p-6">
+      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-teal/30 bg-teal/10">
+        <Icon className="h-4 w-4 text-teal" />
       </div>
       <div>
-        <p className="text-3xl font-semibold tracking-tight text-foreground">
+        <p className="font-numeric text-3xl font-semibold tracking-tight text-navy">
           <CountUp to={value} duration={1.5} />
         </p>
         <p className="mt-1 text-sm font-medium text-foreground">{label}</p>

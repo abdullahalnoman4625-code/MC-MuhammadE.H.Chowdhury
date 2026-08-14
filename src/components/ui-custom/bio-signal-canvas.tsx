@@ -9,14 +9,18 @@ interface BioSignalCanvasProps {
   amplitude?: number;
   speed?: number;
   color?: string;
-  variant?: "eeg" | "ecg" | "neural";
+  variant?: "eeg" | "ecg" | "neural" | "nodes";
+  /** Inverse mode — for use on dark backgrounds */
+  inverse?: boolean;
 }
 
 /**
- * BioSignalCanvas — subtle animated biomedical waveform.
+ * BioSignalCanvas — purely DECORATIVE scientific visualization.
  *
- * Renders a multi-channel signal trace inspired by EEG/ECG recordings.
- * Animation respects prefers-reduced-motion.
+ * This is an abstract, conceptual rendering inspired by biomedical
+ * signal morphology (EEG, ECG) and neural-network connectivity.
+ * It does NOT represent real measurements, live data, or any
+ * specific experiment.
  */
 export function BioSignalCanvas({
   className = "",
@@ -25,6 +29,7 @@ export function BioSignalCanvas({
   speed = 1,
   color,
   variant = "eeg",
+  inverse = false,
 }: BioSignalCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
@@ -55,38 +60,39 @@ export function BioSignalCanvas({
     const resizeObs = new ResizeObserver(resize);
     resizeObs.observe(canvas);
 
-    // Determine color
-    const isDark = resolvedTheme === "dark";
+    const isDark = inverse || resolvedTheme === "dark";
     const strokeColor =
       color ||
-      (isDark ? "rgba(125, 175, 240, 0.5)" : "rgba(40, 90, 200, 0.4)");
+      (isDark ? "rgba(180, 210, 240, 0.45)" : "rgba(40, 90, 200, 0.40)");
+    const gridColor = isDark
+      ? "rgba(180, 210, 240, 0.05)"
+      : "rgba(40, 90, 200, 0.04)";
 
-    // Channel configurations
     const channels =
       variant === "ecg"
-        ? [
-            { y: 0.5, amp: 0.7, freq: 1.2, phase: 0, type: "ecg" as const },
-          ]
+        ? [{ y: 0.5, amp: 0.7, freq: 1.2, phase: 0, type: "ecg" as const }]
         : variant === "neural"
           ? [
               { y: 0.3, amp: 0.4, freq: 2.5, phase: 0, type: "neural" as const },
               { y: 0.5, amp: 0.3, freq: 1.8, phase: 1.2, type: "neural" as const },
               { y: 0.7, amp: 0.5, freq: 3.1, phase: 2.4, type: "neural" as const },
             ]
-          : [
-              { y: 0.25, amp: 0.35, freq: 1.4, phase: 0, type: "eeg" as const },
-              { y: 0.5, amp: 0.4, freq: 2.1, phase: 1.5, type: "eeg" as const },
-              { y: 0.75, amp: 0.3, freq: 1.7, phase: 3.0, type: "eeg" as const },
-            ];
+          : variant === "nodes"
+            ? []
+            : [
+                { y: 0.25, amp: 0.35, freq: 1.4, phase: 0, type: "eeg" as const },
+                { y: 0.5, amp: 0.4, freq: 2.1, phase: 1.5, type: "eeg" as const },
+                { y: 0.75, amp: 0.3, freq: 1.7, phase: 3.0, type: "eeg" as const },
+              ];
 
     let time = 0;
-    const drawFrame = () => {
+
+    const drawNodeNetwork = () => {
+      // Static, decorative neural-network-inspired node cluster
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle grid lines
-      ctx.strokeStyle = isDark
-        ? "rgba(125, 175, 240, 0.05)"
-        : "rgba(40, 90, 200, 0.04)";
+      // Grid
+      ctx.strokeStyle = gridColor;
       ctx.lineWidth = 1;
       const gridSize = 32;
       for (let x = 0; x < width; x += gridSize) {
@@ -102,7 +108,78 @@ export function BioSignalCanvas({
         ctx.stroke();
       }
 
-      // Draw each channel
+      // Deterministic node positions
+      const nodes: { x: number; y: number; r: number }[] = [];
+      const seed = 1;
+      let s = seed;
+      const rand = () => {
+        s = (s * 9301 + 49297) % 233280;
+        return s / 233280;
+      };
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        nodes.push({
+          x: rand() * width,
+          y: rand() * height,
+          r: 2 + rand() * 2,
+        });
+      }
+
+      // Connections
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 0.6;
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < width * 0.35) {
+            ctx.globalAlpha = 0.4 * (1 - dist / (width * 0.35));
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Nodes
+      ctx.globalAlpha = 0.85;
+      nodes.forEach((n) => {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = strokeColor;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r + 4, 0, Math.PI * 2);
+        ctx.globalAlpha = 0.15;
+        ctx.fill();
+        ctx.globalAlpha = 0.85;
+      });
+
+      ctx.globalAlpha = 1;
+    };
+
+    const drawWaveform = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      // Grid
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      const gridSize = 32;
+      for (let x = 0; x < width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
       channels.forEach((ch, idx) => {
         ctx.strokeStyle = strokeColor;
         ctx.lineWidth = 1.2;
@@ -118,17 +195,14 @@ export function BioSignalCanvas({
           let y = cy;
 
           if (ch.type === "eeg") {
-            // Multi-frequency EEG-like signal
             y =
               cy +
               ampPx *
                 (Math.sin(t * 1.3) * 0.5 +
                   Math.sin(t * 2.7) * 0.25 +
                   Math.sin(t * 4.1) * 0.15 +
-                  Math.sin(t * 6.3) * 0.08 +
-                  (Math.random() - 0.5) * 0.04 * ampPx);
+                  Math.sin(t * 6.3) * 0.08);
           } else if (ch.type === "ecg") {
-            // ECG-like — periodic QRS complex
             const cycle = ((t % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
             const beat = Math.sin(cycle * 1);
             const qrs =
@@ -139,12 +213,9 @@ export function BioSignalCanvas({
                   : 0;
             y = cy + ampPx * (beat * 0.15 + qrs * 0.85);
           } else {
-            // Neural — spike trains
             const spike = Math.sin(t * 3) > 0.92 ? Math.sin(t * 30) * 1.2 : 0;
             y =
-              cy +
-              ampPx *
-                (Math.sin(t * 1.5) * 0.2 + spike + (Math.random() - 0.5) * 0.06);
+              cy + ampPx * (Math.sin(t * 1.5) * 0.2 + spike);
           }
 
           if (x === 0) ctx.moveTo(x, y);
@@ -154,6 +225,15 @@ export function BioSignalCanvas({
       });
 
       ctx.globalAlpha = 1;
+    };
+
+    const drawFrame = () => {
+      if (variant === "nodes") {
+        drawNodeNetwork();
+      } else {
+        drawWaveform();
+      }
+
       if (!reduceMotion) {
         time += 0.012 * speed;
         animationRef.current = requestAnimationFrame(drawFrame);
@@ -166,7 +246,7 @@ export function BioSignalCanvas({
       cancelAnimationFrame(animationRef.current);
       resizeObs.disconnect();
     };
-  }, [resolvedTheme, density, amplitude, speed, color, variant]);
+  }, [resolvedTheme, density, amplitude, speed, color, variant, inverse]);
 
   return (
     <canvas

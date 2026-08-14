@@ -4,15 +4,16 @@ import { useState, createElement } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
-  CheckCircle2,
-  FlaskConical,
   Calendar,
-  Users,
+  FlaskConical,
+  CheckCircle2,
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui-custom/section-header";
 import { Reveal } from "@/components/ui-custom/reveal";
 import { projects, ResearchProject } from "@/data/projects";
 import * as LucideIcons from "lucide-react";
+import { useView } from "@/lib/view-context";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 function getIcon(name: string) {
@@ -20,251 +21,280 @@ function getIcon(name: string) {
   return Icon || LucideIcons.Circle;
 }
 
+const accentColors: Record<string, { text: string; bg: string; border: string }> = {
+  cyan: { text: "text-cyan", bg: "bg-cyan/10", border: "border-cyan/30" },
+  teal: { text: "text-teal", bg: "bg-teal/10", border: "border-teal/30" },
+  gold: { text: "text-gold", bg: "bg-gold/10", border: "border-gold/30" },
+  maroon: { text: "text-maroon", bg: "bg-maroon/10", border: "border-maroon/30" },
+  navy: { text: "text-navy", bg: "bg-navy/8", border: "border-navy/25" },
+};
+
 export function FeaturedProjects() {
-  const [activeProject, setActiveProject] = useState<ResearchProject>(projects[0]);
+  const { setView } = useView();
 
   return (
     <section
-      className="relative border-t border-line py-20 sm:py-28"
+      className="bg-section-ivory relative border-b border-line py-20 sm:py-28"
       aria-labelledby="projects-heading"
     >
       <div className="container-editorial">
         <SectionHeader
           eyebrow="Featured Projects"
           title="Five research initiatives defining the laboratory's translational output."
-          description="Each project addresses a clinical or scientific problem through a unique combination of biomedical instrumentation, AI, and clinical partnership. Click any project to inspect its methodology, technologies, and outcomes."
+          description="Each project addresses a clinical or scientific problem through a unique combination of biomedical instrumentation, AI, and clinical partnership. Project names are verified from the source site; detailed methodology and outcomes will be added as verified documentation becomes available."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Project selector — left rail */}
-          <div className="lg:col-span-4 xl:col-span-3">
-            <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
-              {projects.map((project, idx) => {
-                const isActive = activeProject.id === project.id;
-                return (
-                  <button
-                    key={project.id}
-                    onClick={() => setActiveProject(project)}
-                    className={cn(
-                      "group relative flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all lg:shrink",
-                      isActive
-                        ? "border-foreground/20 bg-foreground text-background"
-                        : "border-line bg-background text-foreground hover:border-line-strong",
-                    )}
-                  >
-                    <div
-                      className={cn(
-                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border",
-                        isActive
-                          ? "border-background/30 bg-background/10"
-                          : "border-line bg-muted/40",
-                      )}
-                    >
-                      {createElement(getIcon(project.icon), {
-                        className: cn(
-                          "h-4 w-4",
-                          isActive ? "text-background" : "text-scientific",
-                        ),
-                      })}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold tracking-tight">
-                        {project.name}
-                      </p>
-                      <p
-                        className={cn(
-                          "truncate text-[11px]",
-                          isActive ? "text-background/70" : "text-muted-foreground",
-                        )}
-                      >
-                        {project.tagline}
-                      </p>
-                    </div>
-                    <span
-                      className={cn(
-                        "font-mono text-[10px]",
-                        isActive ? "text-background/50" : "text-muted-foreground/60",
-                      )}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Project detail — right */}
-          <div className="lg:col-span-8 xl:col-span-9">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProject.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden rounded-2xl border border-line bg-background"
-              >
-                {/* Header band */}
-                <div className="relative overflow-hidden border-b border-line bg-surface/40 px-6 py-8 sm:px-8 sm:py-10">
-                  <div className="absolute inset-0 bg-grid-faint opacity-40" />
-                  <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-full border border-scientific/30 bg-scientific-muted px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-scientific">
-                          Featured Project
-                        </span>
-                        {activeProject.yearStarted && (
-                          <span className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
-                            <Calendar className="h-3 w-3" />
-                            Since {activeProject.yearStarted}
-                          </span>
-                        )}
-                        <span className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
-                          <FlaskConical className="h-3 w-3" />
-                          {activeProject.status}
-                        </span>
-                      </div>
-                      <h3 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                        {activeProject.fullName}
-                      </h3>
-                      <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">
-                        {activeProject.tagline}
-                      </p>
-                    </div>
-                    <div className="shrink-0">
-                      <ProjectIconBox iconName={activeProject.icon} size="lg" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Body */}
-                <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-5 lg:gap-8">
-                  {/* Left column — summary & methodology */}
-                  <div className="lg:col-span-3">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Project Summary
-                      </p>
-                      <p className="mt-2 text-[15px] leading-relaxed text-foreground/90">
-                        {activeProject.summary}
-                      </p>
-                    </div>
-
-                    <div className="mt-6">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Methodology
-                      </p>
-                      <ul className="mt-3 space-y-2">
-                        {activeProject.methodology.map((m) => (
-                          <li
-                            key={m}
-                            className="flex items-start gap-2 text-sm text-foreground/80"
-                          >
-                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-scientific" />
-                            <span>{m}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Right column — scope, tech, outcomes */}
-                  <div className="lg:col-span-2">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Scope
-                      </p>
-                      <p className="mt-2 text-sm leading-relaxed text-foreground/80">
-                        {activeProject.scope}
-                      </p>
-                    </div>
-
-                    <div className="mt-5">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Technologies
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {activeProject.technologies.map((t) => (
-                          <span
-                            key={t}
-                            className="rounded-full border border-line bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-foreground/80"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-5">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Outcomes
-                      </p>
-                      <ul className="mt-2 space-y-1.5">
-                        {activeProject.outcomes.map((o) => (
-                          <li
-                            key={o}
-                            className="flex items-start gap-2 text-[13px] text-foreground/80"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-scientific" />
-                            <span>{o}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer band */}
-                <div className="flex flex-col items-start justify-between gap-3 border-t border-line bg-surface/40 px-6 py-4 sm:flex-row sm:items-center sm:px-8">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      Research Areas
-                    </span>
-                    {activeProject.researchAreas.map((ra) => (
-                      <span
-                        key={ra}
-                        className="rounded-full border border-line bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
-                      >
-                        {ra}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="flex items-center gap-1.5 text-[11px] font-medium text-scientific">
-                    View publications
-                    <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+        {/* Editorial project list — alternating treatments */}
+        <div className="mt-14 space-y-6">
+          {projects.map((project, idx) => (
+            <Reveal key={project.id} delay={idx * 0.08}>
+              <ProjectEditorialCard project={project} index={idx} />
+            </Reveal>
+          ))}
         </div>
+
+        {/* Closing CTA */}
+        <Reveal delay={0.3}>
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:p-8">
+            <div>
+              <p className="text-base font-semibold text-foreground">
+                Looking for a specific project or publication?
+              </p>
+              <p className="mt-1 text-[13px] text-muted-foreground">
+                The full publication database links every project to its associated scholarly output.
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              onClick={() => setView("publications")}
+              className="h-10 shrink-0 rounded-full"
+            >
+              View Publications
+              <ArrowUpRight className="ml-1.5 h-4 w-4" />
+            </Button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-/**
- * ProjectIconBox — renders a project's lucide icon in a styled container.
- * Extracted as a stable component so it isn't recreated during render.
- */
-function ProjectIconBox({
-  iconName,
-  size = "md",
+function ProjectEditorialCard({
+  project,
+  index,
 }: {
-  iconName: string;
-  size?: "md" | "lg";
+  project: ResearchProject;
+  index: number;
 }) {
-  const dimensions =
-    size === "lg"
-      ? "h-14 w-14 rounded-xl border border-line bg-background"
-      : "h-9 w-9 rounded-lg border border-line bg-muted/40";
-  const iconSize = size === "lg" ? "h-6 w-6" : "h-4 w-4";
+  const isDark = index % 2 === 1; // alternate dark/light
+  const accent = accentColors[project.accentColor] || accentColors.cyan;
+
   return (
-    <div className={cn("flex items-center justify-center", dimensions)}>
-      {createElement(getIcon(iconName), {
-        className: cn(iconSize, "text-scientific"),
-      })}
-    </div>
+    <motion.article
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5 }}
+      className={cn(
+        "relative overflow-hidden rounded-2xl border p-6 sm:p-8 lg:p-10",
+        isDark
+          ? "bg-section-navy border-line-inverse"
+          : "bg-surface border-line",
+      )}
+    >
+      {/* Grid background */}
+      <div
+        className={cn(
+          "absolute inset-0",
+          isDark ? "bg-grid-faint-inverse opacity-40" : "bg-grid-faint opacity-30",
+        )}
+      />
+
+      {/* Accent radial */}
+      <div
+        className="absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-20 blur-3xl"
+        style={{
+          background: `radial-gradient(circle, oklch(0.55 0.09 200 / 0.4), transparent 70%)`,
+        }}
+      />
+
+      <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* Left — index + icon + meta */}
+        <div className="lg:col-span-3">
+          <div className="flex items-start gap-4">
+            <div
+              className={cn(
+                "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border",
+                isDark
+                  ? "border-line-inverse bg-navy-deep/40"
+                  : cn(accent.bg, accent.border),
+              )}
+            >
+              {createElement(getIcon(project.icon), {
+                className: cn("h-5 w-5", isDark ? "text-cyan" : accent.text),
+              })}
+            </div>
+            <div>
+              <p
+                className={cn(
+                  "font-mono text-[10px] uppercase tracking-[0.18em]",
+                  isDark ? "text-gold" : "text-teal",
+                )}
+              >
+                Project · {String(index + 1).padStart(2, "0")}
+              </p>
+              <p
+                className={cn(
+                  "mt-1 text-[12px]",
+                  isDark ? "text-ink-inverse-muted" : "text-muted-foreground",
+                )}
+              >
+                {project.status}
+                {project.yearStarted && ` · Since ${project.yearStarted}`}
+              </p>
+            </div>
+          </div>
+
+          {/* Project meta */}
+          <div className="mt-6 space-y-3">
+            <div
+              className={cn(
+                "flex items-center gap-2 text-[12px]",
+                isDark ? "text-ink-inverse-muted" : "text-muted-foreground",
+              )}
+            >
+              <Calendar className="h-3.5 w-3.5" />
+              <span>{project.status}</span>
+            </div>
+            <div
+              className={cn(
+                "flex items-center gap-2 text-[12px]",
+                isDark ? "text-ink-inverse-muted" : "text-muted-foreground",
+              )}
+            >
+              <FlaskConical className="h-3.5 w-3.5" />
+              <span>Active research</span>
+            </div>
+          </div>
+
+          {/* Technologies */}
+          <div className="mt-6">
+            <p
+              className={cn(
+                "font-mono text-[10px] uppercase tracking-wider",
+                isDark ? "text-ink-inverse-muted/70" : "text-muted-foreground",
+              )}
+            >
+              Technologies
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {project.technologies.map((t) => (
+                <span
+                  key={t}
+                  className={cn(
+                    "rounded-full border px-2 py-0.5 font-mono text-[10px]",
+                    isDark
+                      ? "border-line-inverse bg-navy-deep/40 text-ink-inverse-muted"
+                      : "border-line bg-muted/40 text-muted-foreground",
+                  )}
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right — title + summary + scope */}
+        <div className="lg:col-span-9">
+          <h3
+            className={cn(
+              "text-balance text-2xl font-semibold tracking-tight sm:text-3xl",
+              isDark ? "text-ink-inverse" : "text-foreground",
+            )}
+          >
+            {project.fullName}
+          </h3>
+          <p
+            className={cn(
+              "mt-1.5 text-sm font-medium",
+              isDark ? "text-cyan" : "text-teal",
+            )}
+          >
+            {project.tagline}
+          </p>
+
+          <p
+            className={cn(
+              "mt-5 max-w-3xl text-pretty text-[15px] leading-relaxed",
+              isDark ? "text-ink-inverse-muted" : "text-foreground/85",
+            )}
+          >
+            {project.summary}
+          </p>
+
+          {/* Scope */}
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div
+              className={cn(
+                "rounded-xl border p-4",
+                isDark
+                  ? "border-line-inverse bg-navy-deep/30"
+                  : "border-line bg-muted/30",
+              )}
+            >
+              <p
+                className={cn(
+                  "font-mono text-[10px] uppercase tracking-wider",
+                  isDark ? "text-ink-inverse-muted/70" : "text-muted-foreground",
+                )}
+              >
+                Scope
+              </p>
+              <p
+                className={cn(
+                  "mt-1.5 text-[13px] leading-relaxed",
+                  isDark ? "text-ink-inverse/85" : "text-foreground/85",
+                )}
+              >
+                {project.scope}
+              </p>
+            </div>
+            <div
+              className={cn(
+                "rounded-xl border p-4",
+                isDark
+                  ? "border-line-inverse bg-navy-deep/30"
+                  : "border-line bg-muted/30",
+              )}
+            >
+              <p
+                className={cn(
+                  "font-mono text-[10px] uppercase tracking-wider",
+                  isDark ? "text-ink-inverse-muted/70" : "text-muted-foreground",
+                )}
+              >
+                Research Areas
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {project.researchAreas.map((ra) => (
+                  <span
+                    key={ra}
+                    className={cn(
+                      "rounded-full border px-2 py-0.5 font-mono text-[10px]",
+                      isDark
+                        ? "border-cyan/30 bg-cyan/10 text-cyan"
+                        : "border-teal/30 bg-teal/10 text-teal",
+                    )}
+                  >
+                    {ra}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.article>
   );
 }

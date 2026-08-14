@@ -24,43 +24,53 @@ export function AboutPage() {
   return (
     <>
       {/* Hero / Identity */}
-      <section className="relative overflow-hidden border-b border-line py-16 sm:py-20">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-grid-faint opacity-50" />
+      <section className="bg-section-navy relative overflow-hidden border-b border-line-inverse py-16 sm:py-20">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-grid-faint-inverse opacity-50" />
+          <div
+            className="absolute -right-32 top-0 h-[400px] w-[400px] rounded-full opacity-25 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, oklch(0.42 0.05 185 / 0.5), transparent 70%)",
+            }}
+          />
         </div>
-        <div className="container-editorial">
+        <div className="container-editorial relative">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <Reveal>
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-scientific">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
                   About · Academic Profile
                 </span>
               </Reveal>
               <Reveal delay={0.05}>
-                <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tightest text-foreground sm:text-5xl lg:text-6xl">
-                  <span className="text-ink-gradient">{profile.name}</span>
+                <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tightest text-ink-inverse sm:text-5xl lg:text-6xl">
+                  <span className="text-light-gradient">{profile.name}</span>
                 </h1>
               </Reveal>
               <Reveal delay={0.12}>
-                <p className="mt-3 text-lg font-medium text-foreground">
+                <p className="mt-3 text-lg font-medium text-ink-inverse">
                   {profile.title}, {profile.university}
                 </p>
               </Reveal>
               <Reveal delay={0.18}>
-                <p className="mt-6 max-w-3xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+                <p className="mt-6 max-w-3xl text-pretty text-base leading-relaxed text-ink-inverse-muted sm:text-lg">
                   {profile.researchStatementLong}
                 </p>
               </Reveal>
               <Reveal delay={0.24}>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Button onClick={() => setView("research")} className="h-10 rounded-full">
+                  <Button
+                    onClick={() => setView("research")}
+                    className="h-10 rounded-full bg-cyan text-cyan-foreground hover:bg-cyan/90"
+                  >
                     Research Areas
                     <ArrowRight className="ml-1.5 h-4 w-4" />
                   </Button>
                   <Button
                     variant="outline"
                     onClick={() => setView("cv")}
-                    className="h-10 rounded-full"
+                    className="h-10 rounded-full border-line-inverse bg-transparent text-ink-inverse hover:bg-white/5 hover:text-ink-inverse"
                   >
                     View Full CV
                   </Button>
@@ -70,7 +80,7 @@ export function AboutPage() {
 
             <Reveal delay={0.2}>
               <div className="lg:col-span-4">
-                <div className="relative overflow-hidden rounded-2xl border border-line bg-surface/40 p-6">
+                <div className="relative overflow-hidden rounded-2xl border border-line-inverse bg-navy-deep/40 p-6 backdrop-blur-sm">
                   <div className="absolute inset-x-0 top-0 h-32">
                     <BioSignalCanvas
                       className="h-full w-full"
@@ -78,6 +88,7 @@ export function AboutPage() {
                       density={1}
                       amplitude={0.6}
                       speed={0.4}
+                      inverse
                     />
                   </div>
                   <div className="relative mt-24 space-y-4">
@@ -99,12 +110,12 @@ export function AboutPage() {
       </section>
 
       {/* Bio narrative */}
-      <section className="border-b border-line py-20">
+      <section className="bg-section-gray border-b border-line py-20">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <Reveal>
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-scientific">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-teal">
                   Biography
                 </span>
               </Reveal>
@@ -170,7 +181,7 @@ export function AboutPage() {
 
               <Reveal delay={0.2}>
                 <div className="mt-10 flex items-start gap-4 rounded-2xl border border-line bg-surface/40 p-6">
-                  <Quote className="h-6 w-6 shrink-0 text-scientific" />
+                  <Quote className="h-6 w-6 shrink-0 text-teal" />
                   <div>
                     <p className="text-base italic leading-relaxed text-foreground/90">
                       Engineering rigour, biomedical data, and machine intelligence
@@ -190,7 +201,7 @@ export function AboutPage() {
       </section>
 
       {/* Education snapshot */}
-      <section className="border-b border-line py-20">
+      <section className="bg-section-ivory border-b border-line py-20">
         <div className="container-editorial">
           <SectionHeader
             eyebrow="Education"
@@ -202,8 +213,8 @@ export function AboutPage() {
               <Reveal key={ed.id} delay={idx * 0.1}>
                 <div className="h-full rounded-2xl border border-line bg-background p-6">
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-scientific/30 bg-scientific-muted">
-                      <GraduationCap className="h-4 w-4 text-scientific" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border bg-teal/10 border-teal/30">
+                      <GraduationCap className="h-4 w-4 text-teal" />
                     </div>
                     <span className="font-mono text-[11px] text-muted-foreground">
                       {ed.period}
@@ -240,7 +251,7 @@ export function AboutPage() {
       </section>
 
       {/* Career snapshot */}
-      <section className="border-b border-line py-20">
+      <section className="bg-section-gray border-b border-line py-20">
         <div className="container-editorial">
           <SectionHeader
             eyebrow="Career"
@@ -253,11 +264,11 @@ export function AboutPage() {
                 <Reveal key={exp.id} delay={idx * 0.05}>
                   <li className="grid grid-cols-1 gap-2 px-6 py-5 sm:grid-cols-12 sm:gap-4">
                     <div className="sm:col-span-3">
-                      <p className="font-mono text-[12px] font-semibold text-scientific">
+                      <p className="font-mono text-[12px] font-semibold text-teal">
                         {exp.period}
                       </p>
                       {exp.current && (
-                        <span className="mt-1 inline-block rounded-full border border-scientific/30 bg-scientific-muted px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-scientific">
+                        <span className="mt-1 inline-block rounded-full border bg-teal/10 border-teal/30 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-teal">
                           Current
                         </span>
                       )}
@@ -302,7 +313,7 @@ export function AboutPage() {
                   className="group rounded-xl border border-line bg-background p-4 transition-all hover:border-line-strong hover:shadow-sm"
                 >
                   <div className="flex items-start gap-2">
-                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-scientific" />
+                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal" />
                     <div>
                       <h4 className="text-sm font-semibold text-foreground">
                         {area.shortLabel}
@@ -336,11 +347,11 @@ export function AboutPage() {
 
 function IdentityRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-3 border-b border-line pb-3 last:border-b-0 last:pb-0">
-      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+    <div className="flex items-start justify-between gap-3 border-b border-line-inverse pb-3 last:border-b-0 last:pb-0">
+      <span className="font-mono text-[10px] uppercase tracking-wider text-ink-inverse-muted/70">
         {label}
       </span>
-      <span className="max-w-[60%] text-right text-[12px] font-medium text-foreground">
+      <span className="max-w-[60%] text-right text-[12px] font-medium text-ink-inverse">
         {value}
       </span>
     </div>

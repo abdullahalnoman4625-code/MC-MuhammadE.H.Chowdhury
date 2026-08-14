@@ -100,7 +100,7 @@ export function ContactSection() {
 
   return (
     <section
-      className="relative border-t border-line bg-surface/30 py-20 sm:py-28"
+      className="bg-section-ivory relative border-t border-line py-20 sm:py-28"
       aria-labelledby="contact-heading"
     >
       <div className="container-editorial">
@@ -114,15 +114,15 @@ export function ContactSection() {
           {/* LEFT — Contact info + profiles */}
           <div className="lg:col-span-5">
             <Reveal>
-              <div className="overflow-hidden rounded-2xl border border-line bg-background">
-                <div className="border-b border-line bg-surface/40 px-6 py-5">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-scientific">
+              <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+                <div className="border-b border-line bg-section-navy px-6 py-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
                     Institutional Contact
                   </p>
-                  <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-ink-inverse">
                     {profile.honorific} {profile.name}
                   </h3>
-                  <p className="mt-0.5 text-sm text-muted-foreground">
+                  <p className="mt-0.5 text-sm text-ink-inverse-muted">
                     {profile.title}
                   </p>
                 </div>
@@ -152,7 +152,7 @@ export function ContactSection() {
                       value={
                         <a
                           href={`mailto:${profile.email}`}
-                          className="text-scientific hover:underline"
+                          className="text-teal hover:underline"
                         >
                           {profile.email}
                         </a>
@@ -165,7 +165,7 @@ export function ContactSection() {
 
             {/* Academic profiles */}
             <Reveal delay={0.15}>
-              <div className="mt-6 rounded-2xl border border-line bg-background p-6">
+              <div className="mt-6 rounded-2xl border border-line bg-surface p-6">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                   Academic Profile Network
                 </p>
@@ -176,9 +176,9 @@ export function ContactSection() {
                       href={p.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-2 rounded-lg border border-line bg-surface/40 px-3 py-2 text-[12px] font-medium text-foreground transition-all hover:border-scientific/40 hover:bg-scientific-muted"
+                      className="group flex items-center gap-2 rounded-lg border border-line bg-surface/60 px-3 py-2 text-[12px] font-medium text-foreground transition-all hover:border-teal/40 hover:bg-teal/10 hover:text-teal"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-scientific" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-teal" />
                       <span className="truncate">{p.label}</span>
                     </a>
                   ))}
@@ -192,7 +192,7 @@ export function ContactSection() {
             <Reveal delay={0.1}>
               <form
                 onSubmit={onSubmit}
-                className="rounded-2xl border border-line bg-background p-6 sm:p-8"
+                className="rounded-2xl border border-line bg-surface p-6 sm:p-8"
                 noValidate
               >
                 <h3 className="text-base font-semibold text-foreground">
@@ -298,9 +298,9 @@ export function ContactSection() {
                   <motion.div
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mt-4 flex items-start gap-3 rounded-lg border border-scientific/30 bg-scientific-muted px-4 py-3"
+                    className="mt-4 flex items-start gap-3 rounded-lg border border-teal/30 bg-teal/10 px-4 py-3"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-scientific" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
                     <div>
                       <p className="text-sm font-medium text-foreground">
                         Message received
@@ -329,7 +329,7 @@ export function ContactSection() {
                         directly at{" "}
                         <a
                           href={`mailto:${profile.email}`}
-                          className="text-scientific hover:underline"
+                          className="text-teal hover:underline"
                         >
                           {profile.email}
                         </a>
@@ -384,8 +384,8 @@ function ContactItem({
 }) {
   return (
     <li className="flex items-start gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface/40">
-        <Icon className="h-4 w-4 text-scientific" />
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface/60">
+        <Icon className="h-4 w-4 text-teal" />
       </div>
       <div className="min-w-0 flex-1">
         <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -415,7 +415,7 @@ function Field({
     <div className="space-y-1.5">
       <Label className="text-[12px] font-medium text-foreground">
         {label}
-        {required && <span className="ml-0.5 text-scientific">*</span>}
+        {required && <span className="ml-0.5 text-teal">*</span>}
       </Label>
       {children}
       {error && (

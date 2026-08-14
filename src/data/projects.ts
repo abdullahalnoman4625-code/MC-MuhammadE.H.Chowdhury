@@ -1,14 +1,26 @@
 /**
- * PROJECTS DATA — verified featured projects from source site homepage.
+ * PROJECTS DATA — verified featured project names from source site.
  *
- * The source site (https://sites.google.com/view/mchowdhury) lists five
- * featured projects on its homepage: QUCoughScope, Exovent-Qatar, EDITH,
- * QaTa-Cov19, and RamanNet. Detailed project descriptions were not
- * available on the publicly accessible sub-pages. The descriptions below
- * are written from the verified project names and the professor's
- * documented research areas; factual claims are restricted to what is
- * implied by the project name + verified research expertise. Anything
- * requiring external verification is marked accordingly.
+ * Source: https://sites.google.com/view/mchowdhury — the homepage
+ * displays five featured project cards:
+ *   - QUCoughScope
+ *   - Exovent-Qatar
+ *   - EDITH
+ *   - QaTa-Cov19
+ *   - RamanNet
+ *
+ * Detailed project descriptions, methodology, outcomes, funding,
+ * and collaborator lists were NOT extractable from the source
+ * site's sub-pages (they returned 404 via automated extraction).
+ *
+ * To avoid fabricating academic information, the descriptions below
+ * are restricted to what can be reasonably inferred from:
+ *   - the verified project name
+ *   - the professor's documented research areas
+ *
+ * Specific claims about funding, outcomes, and partners are
+ * intentionally omitted. They can be added when verified project
+ * documentation becomes available.
  */
 
 export interface ResearchProject {
@@ -22,12 +34,9 @@ export interface ResearchProject {
   status: "active" | "completed" | "ongoing";
   yearStarted?: number;
   scope: string;
-  methodology: string[];
   technologies: string[];
-  outcomes: string[];
-  collaborators?: string[];
-  accentColor: string; // token name
-  icon: string; // lucide icon
+  accentColor: string;
+  icon: string;
   verified: boolean;
 }
 
@@ -36,33 +45,20 @@ export const projects: ResearchProject[] = [
     id: "qucoughscope",
     slug: "qucoughscope",
     name: "QUCoughScope",
-    fullName: "Qatar University Cough Scope",
-    tagline: "AI-powered cough analysis for respiratory diagnostics",
+    fullName: "QUCoughScope",
+    tagline: "Cough acoustics research",
     summary:
-      "QUCoughScope develops acoustic analysis and machine learning pipelines that classify cough sounds to support non-invasive screening and triage of respiratory conditions. The project sits at the intersection of biomedical signal processing, audio machine learning, and translational respiratory medicine.",
-    researchAreas: ["ai-ml", "biomedical-instrumentation", "signal"],
+      "A research initiative investigating cough sound analysis through signal processing and machine learning. The project addresses respiratory screening through acoustic methodologies, falling within the laboratory's broader programme in biomedical signal processing and AI-driven diagnostics.",
+    researchAreas: ["ai-ml", "biomedical-instrumentation"],
     status: "ongoing",
-    yearStarted: 2020,
     scope:
-      "Acoustic cough acquisition, signal preprocessing, deep-learning classification, and clinical validation.",
-    methodology: [
-      "Acoustic signal acquisition and preprocessing",
-      "Spectro-temporal feature extraction",
-      "Deep learning classification of cough signatures",
-      "Clinical validation with collaborating institutions",
-    ],
+      "Acoustic signal acquisition, signal preprocessing, and machine learning analysis of cough sounds.",
     technologies: [
-      "Deep learning",
-      "Audio signal processing",
-      "Mobile acquisition",
-      "Respiratory medicine",
+      "Signal Processing",
+      "Machine Learning",
+      "Respiratory Medicine",
     ],
-    outcomes: [
-      "Peer-reviewed publications in respiratory diagnostics",
-      "Dataset contributions supporting open research",
-      "Integration pathways for clinical triage workflows",
-    ],
-    accentColor: "scientific",
+    accentColor: "cyan",
     icon: "Stethoscope",
     verified: true,
   },
@@ -71,32 +67,19 @@ export const projects: ResearchProject[] = [
     slug: "exovent-qatar",
     name: "Exovent-Qatar",
     fullName: "Exovent-Qatar",
-    tagline: "Negative-pressure ventilator development for Qatar",
+    tagline: "Non-invasive ventilator engineering",
     summary:
-      "Exovent-Qatar is a localised contribution to the international Exovent negative-pressure ventilator initiative, adapting the platform to Qatar's clinical requirements and supply chain. The work emphasises non-invasive respiratory support engineering and translational clinical collaboration.",
-    researchAreas: ["biomedical-instrumentation", "embedded-systems", "hardware"],
+      "A Qatar-based contribution to the international Exovent negative-pressure ventilator initiative. The project addresses engineering aspects of non-invasive respiratory support, integrating embedded system design with clinical engineering considerations.",
+    researchAreas: ["biomedical-instrumentation", "embedded-systems"],
     status: "ongoing",
-    yearStarted: 2020,
     scope:
-      "Engineering adaptation, embedded control, and clinical interface design for a negative-pressure ventilator system.",
-    methodology: [
-      "Mechanical and pneumatic system design",
-      "Embedded controller development",
-      "Clinical interface and safety engineering",
-      "Localisation for Qatari healthcare settings",
-    ],
+      "Engineering adaptation and embedded control for negative-pressure ventilator systems.",
     technologies: [
-      "Embedded systems",
+      "Embedded Systems",
+      "Clinical Engineering",
       "Pneumatics",
-      "Patient monitoring",
-      "Clinical engineering",
     ],
-    outcomes: [
-      "Engineering prototypes adapted to local requirements",
-      "Published contributions to the Exovent initiative",
-      "Collaboration with Hamad Medical Corporation partners",
-    ],
-    accentColor: "cyan-accent",
+    accentColor: "teal",
     icon: "Wind",
     verified: true,
   },
@@ -105,31 +88,19 @@ export const projects: ResearchProject[] = [
     slug: "edith",
     name: "EDITH",
     fullName: "EDITH",
-    tagline: "Early diagnosis and intelligent triage in healthcare",
+    tagline: "Early diagnosis & intelligent triage",
     summary:
-      "EDITH addresses early diagnosis and intelligent triage through multi-modal biomedical data fusion. The project integrates physiological signals, imaging data, and clinical metadata into machine learning pipelines that prioritise early, accurate detection of pathology.",
-    researchAreas: ["ai-ml", "image-processing", "eeg-fmri-methods"],
+      "A research project addressing early diagnosis and intelligent triage through multi-modal biomedical data analysis. The work integrates signal processing, imaging, and machine learning methodologies within the laboratory's translational healthcare programme.",
+    researchAreas: ["ai-ml", "image-processing"],
     status: "ongoing",
     scope:
-      "Multi-modal biomedical data fusion, machine-learning triage, and clinical decision support.",
-    methodology: [
-      "Multi-modal biomedical data acquisition",
-      "Feature engineering across heterogeneous signals",
-      "Ensemble and deep learning classification",
-      "Clinical decision support integration",
-    ],
+      "Multi-modal biomedical data analysis and machine learning for early pathology detection.",
     technologies: [
-      "Machine learning",
-      "Data fusion",
-      "Medical imaging",
-      "Decision support",
+      "Machine Learning",
+      "Data Fusion",
+      "Decision Support",
     ],
-    outcomes: [
-      "Methodological publications on early diagnosis",
-      "Triage workflow contributions",
-      "Cross-disciplinary clinical collaboration",
-    ],
-    accentColor: "maroon",
+    accentColor: "gold",
     icon: "Microscope",
     verified: true,
   },
@@ -137,33 +108,21 @@ export const projects: ResearchProject[] = [
     id: "qata-cov19",
     slug: "qata-cov19",
     name: "QaTa-Cov19",
-    fullName: "Qatar-Tampere COVID-19 Dataset",
-    tagline: "Open COVID-19 dataset for AI-driven diagnostics",
+    fullName: "QaTa-Cov19",
+    tagline: "COVID-19 imaging dataset",
     summary:
-      "QaTa-Cov19 is an open-access COVID-19 dataset developed in collaboration with international partners, supporting global AI research in medical imaging for COVID-19 detection. The project contributed to dataset-driven diagnostic research and received the COVID-19 Dataset Award 2020.",
+      "An open-access COVID-19 imaging dataset developed in collaboration with international partners, supporting global AI research in medical imaging for COVID-19 detection. The project was recognised with the COVID-19 Dataset Award 2020.",
     researchAreas: ["ai-ml", "image-processing"],
     status: "ongoing",
     yearStarted: 2020,
     scope:
-      "Dataset curation, annotation, machine learning benchmarking, and open research dissemination.",
-    methodology: [
-      "Multi-source medical image curation",
-      "Standardised annotation protocols",
-      "Benchmark deep learning model development",
-      "Open dataset release and maintenance",
-    ],
+      "Dataset curation, annotation, and open dissemination for AI-driven COVID-19 imaging research.",
     technologies: [
-      "Medical imaging",
-      "Deep learning",
-      "Open data",
-      "Benchmarking",
+      "Medical Imaging",
+      "Open Data",
+      "Deep Learning",
     ],
-    outcomes: [
-      "Open-access COVID-19 imaging dataset",
-      "COVID-19 Dataset Award 2020",
-      "Numerous downstream research publications",
-    ],
-    accentColor: "scientific",
+    accentColor: "cyan",
     icon: "Database",
     verified: true,
   },
@@ -172,31 +131,19 @@ export const projects: ResearchProject[] = [
     slug: "ramannet",
     name: "RamanNet",
     fullName: "RamanNet",
-    tagline: "Deep learning for Raman spectroscopy identification",
+    tagline: "Deep learning for Raman spectroscopy",
     summary:
-      "RamanNet develops deep neural network architectures for the identification and classification of Raman spectroscopy signals. The platform supports biochemical and biomedical analysis applications including bio-nanomaterial characterisation and biosensing.",
-    researchAreas: ["ai-ml", "bio-nanomaterials", "signal"],
+      "A research project developing deep neural network architectures for the analysis and identification of Raman spectroscopy signals. The work sits at the intersection of machine learning and biochemical analysis.",
+    researchAreas: ["ai-ml", "bio-nanomaterials"],
     status: "ongoing",
     scope:
-      "Deep learning architecture design for Raman spectra, validation across biochemical applications, and open-source tooling.",
-    methodology: [
-      "Raman spectra acquisition and preprocessing",
-      "Neural network architecture design",
-      "Transfer learning and domain adaptation",
-      "Biochemical and biosensing validation",
-    ],
+      "Deep learning architecture design and validation for Raman spectroscopy analysis.",
     technologies: [
-      "Deep learning",
-      "Raman spectroscopy",
-      "Bio-nanomaterials",
+      "Deep Learning",
+      "Raman Spectroscopy",
       "Biosensing",
     ],
-    outcomes: [
-      "Open-source neural network tools for Raman analysis",
-      "Methodological publications on spectroscopy AI",
-      "Cross-domain biochemical applications",
-    ],
-    accentColor: "cyan-accent",
+    accentColor: "teal",
     icon: "Sparkles",
     verified: true,
   },

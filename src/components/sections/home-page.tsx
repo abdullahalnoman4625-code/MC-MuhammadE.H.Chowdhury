@@ -8,22 +8,23 @@ import { FeaturedProjects } from "./featured-projects";
 import { PublicationsExplorer } from "./publications-explorer";
 import { AcademicTimeline } from "./academic-timeline";
 import { AwardsShowcase } from "./awards-showcase";
-import { StudentSupervision } from "./student-supervision";
+import { CollaborationCTA } from "./collaboration-cta";
 
 /**
- * HomePage — composes all homepage sections in the optimal editorial order.
+ * HomePage — curated editorial order.
  *
- * The order reflects progressive disclosure:
- * 1. Identity (Hero)
- * 2. Quantified impact (Stats)
- * 3. Research narrative (Ecosystem + Philosophy)
- * 4. Evidence (Projects + Publications)
- * 5. Journey (Timeline)
- * 6. Recognition (Awards)
- * 7. Mentorship (Students)
+ * Progressive disclosure:
+ * 1. Identity (Hero)         — Navy
+ * 2. Quantified impact        — Ivory
+ * 3. Research narrative       — Gray + Teal
+ * 4. Evidence (Projects)      — Ivory with alternating dark project cards
+ * 5. Publications             — Ivory
+ * 6. Journey (Timeline)       — Gray
+ * 7. Recognition (Awards)     — Navy
+ * 8. Collaboration CTA        — Teal/Navy
  *
- * Grants, Academic Service, CV, and Contact live on their own views
- * accessible via navigation.
+ * Secondary sections (Students, Grants, Academic Service, CV, Contact)
+ * live on their own views, accessible via the "More" mega-menu.
  */
 export function HomePage() {
   return (
@@ -36,7 +37,7 @@ export function HomePage() {
       <PublicationsExplorer />
       <AcademicTimeline />
       <AwardsShowcase />
-      <StudentSupervision />
+      <CollaborationCTA />
     </>
   );
 }

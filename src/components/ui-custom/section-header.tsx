@@ -8,6 +8,7 @@ interface SectionHeaderProps {
   title: string;
   description?: string;
   align?: "left" | "center";
+  inverse?: boolean;
   children?: ReactNode;
 }
 
@@ -16,6 +17,7 @@ export function SectionHeader({
   title,
   description,
   align = "left",
+  inverse = false,
   children,
 }: SectionHeaderProps) {
   const isCenter = align === "center";
@@ -33,8 +35,16 @@ export function SectionHeader({
           transition={{ duration: 0.4 }}
           className="flex items-center gap-2"
         >
-          <span className="h-px w-6 bg-scientific" />
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-scientific">
+          <span
+            className={`h-px w-6 ${
+              inverse ? "bg-gold" : "bg-teal"
+            }`}
+          />
+          <span
+            className={`font-mono text-[11px] font-medium uppercase tracking-[0.18em] ${
+              inverse ? "text-gold" : "text-teal"
+            }`}
+          >
             {eyebrow}
           </span>
         </motion.div>
@@ -44,7 +54,9 @@ export function SectionHeader({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.5, delay: 0.05 }}
-        className="max-w-3xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-[2.75rem] lg:leading-[1.1]"
+        className={`max-w-3xl text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-[2.75rem] lg:leading-[1.1] ${
+          inverse ? "text-ink-inverse" : "text-foreground"
+        }`}
       >
         {title}
       </motion.h2>
@@ -54,9 +66,9 @@ export function SectionHeader({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5, delay: 0.12 }}
-          className={`max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg ${
+          className={`max-w-2xl text-pretty text-base leading-relaxed sm:text-lg ${
             isCenter ? "mx-auto" : ""
-          }`}
+          } ${inverse ? "text-ink-inverse-muted" : "text-muted-foreground"}`}
         >
           {description}
         </motion.p>

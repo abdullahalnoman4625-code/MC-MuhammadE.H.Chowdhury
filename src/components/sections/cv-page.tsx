@@ -35,7 +35,7 @@ export function CVPage() {
 
   return (
     <section
-      className="relative border-t border-line py-20 sm:py-24 print:py-0"
+      className="bg-section-ivory relative border-t border-line py-20 sm:py-24 print:py-0"
       aria-labelledby="cv-heading"
     >
       <div className="container-editorial print:max-w-none print:px-0">
@@ -78,7 +78,7 @@ export function CVPage() {
                 <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                   {profile.honorific} {profile.name}
                 </h1>
-                <p className="mt-1 text-sm font-medium text-scientific">
+                <p className="mt-1 text-sm font-medium text-teal">
                   {profile.credentials}
                 </p>
                 <p className="mt-3 text-base text-foreground">
@@ -104,7 +104,7 @@ export function CVPage() {
                   <Mail className="h-3.5 w-3.5" />
                   <a
                     href={`mailto:${profile.email}`}
-                    className="text-scientific hover:underline"
+                    className="text-teal hover:underline"
                   >
                     {profile.email}
                   </a>
@@ -129,7 +129,7 @@ export function CVPage() {
                   className="grid grid-cols-1 gap-1 sm:grid-cols-12 sm:gap-4"
                 >
                   <div className="sm:col-span-3">
-                    <p className="font-mono text-[12px] font-semibold text-scientific">
+                    <p className="font-mono text-[12px] font-semibold text-teal">
                       {ed.period}
                     </p>
                   </div>
@@ -173,11 +173,11 @@ export function CVPage() {
                   className="grid grid-cols-1 gap-1 sm:grid-cols-12 sm:gap-4"
                 >
                   <div className="sm:col-span-3">
-                    <p className="font-mono text-[12px] font-semibold text-scientific">
+                    <p className="font-mono text-[12px] font-semibold text-teal">
                       {exp.period}
                     </p>
                     {exp.current && (
-                      <span className="mt-0.5 inline-block rounded-full border border-scientific/30 bg-scientific-muted px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-scientific">
+                      <span className="mt-0.5 inline-block rounded-full border border-teal/30 bg-teal/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-teal">
                         Current
                       </span>
                     )}
@@ -198,7 +198,7 @@ export function CVPage() {
                           key={r}
                           className="flex items-start gap-1.5 text-[12px] text-foreground/75"
                         >
-                          <span className="mt-1 h-0.5 w-0.5 shrink-0 rounded-full bg-scientific" />
+                          <span className="mt-1 h-0.5 w-0.5 shrink-0 rounded-full bg-teal" />
                           <span>{r}</span>
                         </li>
                       ))}
@@ -263,7 +263,7 @@ export function CVPage() {
                       {g.fundingBody} · {grantRoleLabels[g.role]}
                     </p>
                   </div>
-                  <span className="font-mono text-[11px] text-scientific">
+                  <span className="font-mono text-[11px] text-teal">
                     {g.type.toUpperCase()}
                   </span>
                 </li>
@@ -290,7 +290,7 @@ export function CVPage() {
                         </p>
                       )}
                     </div>
-                    <span className="font-mono text-[11px] text-scientific">
+                    <span className="font-mono text-[11px] text-teal">
                       {aw.year}
                     </span>
                   </li>
@@ -331,7 +331,7 @@ export function CVPage() {
                     </p>
                   </div>
                   {pos.current && (
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-scientific">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-teal">
                       Active
                     </span>
                   )}
@@ -375,7 +375,7 @@ function CVSection({
       className="border-b border-line py-8 last:border-b-0 last:pb-0 print:border-b-0 print:py-4"
     >
       <div className="mb-4 flex items-center gap-2">
-        <Icon className="h-4 w-4 text-scientific" />
+        <Icon className="h-4 w-4 text-teal" />
         <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">
           {title}
         </h2>

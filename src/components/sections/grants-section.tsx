@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 export function GrantsSection() {
   return (
     <section
-      className="relative border-t border-line py-20 sm:py-28"
+      className="bg-section-ivory relative border-b border-line py-20 sm:py-28"
       aria-labelledby="grants-heading"
     >
       <div className="container-editorial">
@@ -65,12 +65,12 @@ export function GrantsSection() {
             grantSummary.internal,
           ].map((body, idx) => (
             <Reveal key={body.label} delay={0.15 + idx * 0.08}>
-              <div className="h-full rounded-2xl border border-line bg-background p-6">
+              <div className="h-full rounded-2xl border border-line bg-surface p-6">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-semibold text-foreground">
                     {body.label}
                   </h3>
-                  <span className="font-mono text-2xl font-semibold tracking-tight text-foreground">
+                  <span className="font-numeric font-mono text-2xl font-semibold tracking-tight text-navy">
                     <CountUp to={body.total} duration={1.5} />
                   </span>
                 </div>
@@ -100,8 +100,8 @@ export function GrantsSection() {
 
         {/* Representative grants — detailed list */}
         <Reveal delay={0.4}>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-line bg-surface/30">
-            <div className="flex items-center justify-between border-b border-line bg-background px-6 py-4">
+          <div className="mt-10 overflow-hidden rounded-2xl border border-line bg-surface/60">
+            <div className="flex items-center justify-between border-b border-line bg-surface px-6 py-4">
               <h3 className="text-sm font-semibold text-foreground">
                 Representative Grants
               </h3>
@@ -123,7 +123,7 @@ export function GrantsSection() {
                     <span
                       className={cn(
                         "inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider",
-                        "border-scientific/30 bg-scientific-muted text-scientific",
+                        "border-teal/30 bg-teal/10 text-teal",
                       )}
                     >
                       {grantRoleLabels[grant.role]}
@@ -171,14 +171,14 @@ function GrantTotalCard({
   description: string;
 }) {
   return (
-    <div className="flex flex-col gap-3 bg-background p-5 sm:p-6">
+    <div className="flex flex-col gap-3 bg-surface p-5 sm:p-6">
       <div className="flex items-center justify-between">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-scientific/30 bg-scientific-muted">
-          <Icon className="h-4 w-4 text-scientific" />
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-teal/30 bg-teal/10">
+          <Icon className="h-4 w-4 text-teal" />
         </div>
       </div>
       <div>
-        <p className="text-3xl font-semibold tracking-tight text-foreground">
+        <p className="font-numeric text-3xl font-semibold tracking-tight text-navy">
           <CountUp to={count} duration={1.5} />
         </p>
         <p className="mt-1 text-sm font-medium text-foreground">{label}</p>

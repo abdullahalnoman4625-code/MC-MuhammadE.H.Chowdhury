@@ -3,10 +3,8 @@
 /**
  * View Router Context
  *
- * Because the sandbox environment only exposes the `/` route, we
- * implement client-side view switching that mimics multi-page
- * navigation. The URL hash is updated so views are deep-linkable
- * (e.g. /#research, /#publications).
+ * Single-route SPA view switching with URL hash deep-linking.
+ * Navigation is grouped: primary items + "More" mega-menu.
  */
 
 import {
@@ -62,10 +60,8 @@ function parseHash(): ViewName {
 }
 
 export function ViewProvider({ children }: { children: ReactNode }) {
-  // Initialize from hash lazily — avoids setState-in-effect.
   const [view, setViewState] = useState<ViewName>(() => parseHash());
 
-  // Listen for hash changes (back/forward navigation).
   useEffect(() => {
     const onHashChange = () => {
       setViewState(parseHash());
@@ -77,12 +73,10 @@ export function ViewProvider({ children }: { children: ReactNode }) {
   const setView = useCallback((next: ViewName) => {
     setViewState(next);
     if (typeof window !== "undefined") {
-      // Update hash without scrolling
       const newHash = next === "home" ? "" : `#${next}`;
       if (window.location.hash !== newHash) {
         window.history.pushState(null, "", newHash || window.location.pathname);
       }
-      // Scroll to top on view change
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, []);
@@ -102,16 +96,90 @@ export function useView() {
   return ctx;
 }
 
-export const viewNavigation: { id: ViewName; label: string; description: string }[] = [
+/**
+ * Primary navigation — only the most important destinations.
+ * Secondary items live inside the "More" mega-menu.
+ */
+export const primaryNavigation: { id: ViewName; label: string; description: string }[] = [
   { id: "home", label: "Home", description: "Overview and academic identity" },
   { id: "about", label: "About", description: "Detailed academic profile" },
   { id: "research", label: "Research", description: "Research areas and philosophy" },
   { id: "projects", label: "Projects", description: "Research projects and outcomes" },
   { id: "publications", label: "Publications", description: "Scholarly publication database" },
-  { id: "students", label: "Students", description: "Student supervision and mentoring" },
-  { id: "awards", label: "Awards", description: "Awards and recognitions" },
-  { id: "grants", label: "Grants", description: "Research funding and grants" },
-  { id: "academic-service", label: "Service", description: "Editorial and academic service" },
-  { id: "cv", label: "CV", description: "Complete online academic CV" },
-  { id: "contact", label: "Contact", description: "Academic contact and collaboration" },
 ];
+
+/**
+ * "More" mega-menu groups — premium grouped navigation.
+ */
+export interface MoreMenuItem {
+  id: ViewName;
+  label: string;
+  description: string;
+}
+
+export interface MoreMenuGroup {
+  id: string;
+  label: string;
+  items: MoreMenuItem[];
+}
+
+export const moreMenuGroups: MoreMenuGroup[] = [
+  {
+    id: "academic",
+    label: "Academic",
+    items: [
+      {
+        id: "students",
+        label: "Student Supervision",
+        description: "Doctoral, master's & undergraduate mentoring",
+      },
+      {
+        id: "awards",
+        label: "Awards & Recognition",
+        description: "Honours and scientific rankings",
+      },
+      {
+        id: "grants",
+        label: "Grants & Funding",
+        description: "QNRF, HMC & internal research grants",
+      },
+      {
+        id: "academic-service",
+        label: "Academic Service",
+        description: "Editorial positions and memberships",
+      },
+    ],
+  },
+  {
+    id: "scholarly",
+    label: "Scholarly Work",
+    items: [
+      {
+        id: "publications",
+        label: "All Publications",
+        description: "Search the complete publication database",
+      },
+    ],
+  },
+  {
+    id: "resources",
+    label: "Resources",
+    items: [
+      {
+        id: "cv",
+        label: "Curriculum Vitae",
+        description: "Complete online CV — print-ready",
+      },
+      {
+        id: "contact",
+        label: "Contact & Collaboration",
+        description: "Academic contact and collaboration",
+      },
+    ],
+  },
+];
+
+/** All views inside the "More" menu — used to detect active state. */
+export const moreMenuViewIds: ViewName[] = moreMenuGroups.flatMap((g) =>
+  g.items.map((i) => i.id),
+);
