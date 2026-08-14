@@ -32,6 +32,17 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local SQLite database artifacts
+db/*.db
+db/*.db-journal
+*.db
+*.db-journal
+
+# runtime pid files
+*.pid
+.zscripts/*.pid
 
 # vercel
 .vercel

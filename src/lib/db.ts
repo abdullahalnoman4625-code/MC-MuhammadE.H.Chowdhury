@@ -4,10 +4,13 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
 }
 
+const isProd = process.env.NODE_ENV === 'production'
+
 export const db =
   globalForPrisma.prisma ??
   new PrismaClient({
-    log: ['query'],
+    // Never log raw SQL (and any bound values) to stdout in production.
+    log: isProd ? ['error', 'warn'] : ['query', 'error', 'warn'],
   })
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db
+if (!isProd) globalForPrisma.prisma = db

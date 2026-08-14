@@ -220,6 +220,15 @@ export function PublicationsExplorer() {
         {/* Results */}
         {publications.length === 0 ? (
           <EmptyPublicationsState />
+        ) : filtered.length === 0 ? (
+          <NoResultsState
+            onReset={() => {
+              setSearch("");
+              setTypeFilter("all");
+              setAreaFilter("all");
+              resetPage();
+            }}
+          />
         ) : (
           <>
             <div className="mt-4 flex items-center justify-between px-1 text-sm text-muted-foreground">
@@ -423,6 +432,32 @@ function EmptyPublicationsState() {
               </a>
             ))}
           </div>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+function NoResultsState({ onReset }: { onReset: () => void }) {
+  return (
+    <Reveal delay={0.1}>
+      <div className="mt-10 overflow-hidden rounded-2xl border border-dashed border-line bg-surface/60">
+        <div className="flex flex-col items-center justify-center px-6 py-16 text-center sm:py-20">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted">
+            <Search className="h-6 w-6 text-muted-foreground" />
+          </div>
+          <h3 className="mt-5 text-lg font-semibold text-foreground">
+            No publications match your filters
+          </h3>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Try a different search term, type, or research area.
+          </p>
+          <button
+            onClick={onReset}
+            className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-line bg-background px-4 py-2 text-[12px] font-medium text-foreground transition-all hover:border-teal/40 hover:bg-teal/10 hover:text-teal"
+          >
+            Reset filters
+          </button>
         </div>
       </div>
     </Reveal>

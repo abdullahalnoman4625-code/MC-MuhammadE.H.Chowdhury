@@ -26,7 +26,10 @@ export function CountUp({
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const motionValue = useMotionValue(from);
   const spring = useSpring(motionValue, {
-    duration: duration * 1000,
+    // framer-motion's useSpring `duration` is expressed in SECONDS.
+    // Multiplying by 1000 made the animation run for ~33 minutes,
+    // so the counters appeared stuck at 0.
+    duration,
     bounce: 0,
   });
   const display = useTransform(spring, (latest) => {
