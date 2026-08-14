@@ -1,0 +1,380 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   DR. CHOWDHURY — ACADEMIC WEBSITE DESIGN SYSTEM
+   Editorial · Scientific · Minimal · International
+   ============================================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Academic-specific semantic tokens */
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-scientific: var(--scientific);
+  --color-scientific-foreground: var(--scientific-foreground);
+  --color-scientific-muted: var(--scientific-muted);
+  --color-cyan-accent: var(--cyan-accent);
+  --color-maroon: var(--maroon);
+  --color-maroon-foreground: var(--maroon-foreground);
+
+  /* Chart tokens (publication distribution) */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ===== LIGHT MODE — Editorial Academic ===== */
+:root {
+  --radius: 0.5rem;
+
+  /* Backgrounds */
+  --background: oklch(0.985 0.002 240);          /* Off-white with cool tint */
+  --surface: oklch(1 0 0);                        /* Pure white surface */
+  --surface-elevated: oklch(0.995 0.003 240);    /* Subtle elevated surface */
+
+  /* Foreground / Ink */
+  --foreground: oklch(0.18 0.02 250);            /* Deep navy ink */
+  --ink: oklch(0.18 0.02 250);
+  --ink-muted: oklch(0.42 0.015 250);            /* Muted navy */
+  --ink-subtle: oklch(0.58 0.012 250);           /* Subtle gray-blue */
+
+  /* Cards & Popovers */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 250);
+
+  /* Primary — Deep Navy */
+  --primary: oklch(0.22 0.025 255);
+  --primary-foreground: oklch(0.985 0 0);
+
+  /* Secondary — Soft cool gray */
+  --secondary: oklch(0.96 0.005 250);
+  --secondary-foreground: oklch(0.22 0.025 255);
+
+  /* Muted */
+  --muted: oklch(0.965 0.005 250);
+  --muted-foreground: oklch(0.46 0.012 250);
+
+  /* Accent — Scientific Blue */
+  --accent: oklch(0.95 0.015 240);
+  --accent-foreground: oklch(0.30 0.10 245);
+
+  /* Scientific Blue — brand accent */
+  --scientific: oklch(0.50 0.18 245);
+  --scientific-foreground: oklch(0.99 0 0);
+  --scientific-muted: oklch(0.92 0.04 240);
+
+  /* Cyan — subtle highlight */
+  --cyan-accent: oklch(0.65 0.13 200);
+
+  /* Maroon — restrained Qatar-inspired */
+  --maroon: oklch(0.40 0.10 25);
+  --maroon-foreground: oklch(0.99 0 0);
+
+  /* Lines */
+  --border: oklch(0.92 0.005 250);
+  --line: oklch(0.92 0.005 250);
+  --line-strong: oklch(0.85 0.008 250);
+  --input: oklch(0.92 0.005 250);
+  --ring: oklch(0.50 0.18 245);
+
+  /* Destructive */
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  /* Charts */
+  --chart-1: oklch(0.50 0.18 245);   /* Scientific blue */
+  --chart-2: oklch(0.65 0.13 200);   /* Cyan */
+  --chart-3: oklch(0.40 0.10 25);    /* Maroon */
+  --chart-4: oklch(0.55 0.14 145);   /* Teal */
+  --chart-5: oklch(0.45 0.10 290);   /* Indigo */
+}
+
+/* ===== DARK MODE — Scientific Research ===== */
+.dark {
+  --background: oklch(0.13 0.015 255);            /* Deep navy-black */
+  --surface: oklch(0.16 0.018 255);                /* Elevated navy */
+  --surface-elevated: oklch(0.19 0.020 255);      /* Higher elevation */
+
+  --foreground: oklch(0.95 0.005 240);
+  --ink: oklch(0.95 0.005 240);
+  --ink-muted: oklch(0.72 0.012 245);
+  --ink-subtle: oklch(0.55 0.012 245);
+
+  --card: oklch(0.16 0.018 255);
+  --card-foreground: oklch(0.95 0.005 240);
+  --popover: oklch(0.18 0.020 255);
+  --popover-foreground: oklch(0.95 0.005 240);
+
+  --primary: oklch(0.95 0.005 240);
+  --primary-foreground: oklch(0.18 0.02 255);
+
+  --secondary: oklch(0.22 0.018 255);
+  --secondary-foreground: oklch(0.95 0.005 240);
+
+  --muted: oklch(0.20 0.015 255);
+  --muted-foreground: oklch(0.68 0.012 245);
+
+  --accent: oklch(0.25 0.04 245);
+  --accent-foreground: oklch(0.85 0.08 235);
+
+  /* Scientific Blue — brighter in dark mode */
+  --scientific: oklch(0.70 0.16 240);
+  --scientific-foreground: oklch(0.13 0.015 255);
+  --scientific-muted: oklch(0.28 0.05 245);
+
+  --cyan-accent: oklch(0.75 0.13 200);
+
+  --maroon: oklch(0.55 0.13 25);
+  --maroon-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.28 0.015 255 / 60%);
+  --line: oklch(0.25 0.012 255 / 50%);
+  --line-strong: oklch(0.35 0.015 255 / 70%);
+  --input: oklch(0.25 0.012 255 / 60%);
+  --ring: oklch(0.70 0.16 240);
+
+  --destructive: oklch(0.65 0.20 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --chart-1: oklch(0.70 0.16 240);
+  --chart-2: oklch(0.75 0.13 200);
+  --chart-3: oklch(0.60 0.14 25);
+  --chart-4: oklch(0.65 0.14 160);
+  --chart-5: oklch(0.60 0.13 290);
+}
+
+/* ===== BASE LAYER ===== */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01", "cv03", "cv04", "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: oklch(0.50 0.18 245 / 20%);
+    color: inherit;
+  }
+
+  .dark ::selection {
+    background-color: oklch(0.70 0.16 240 / 25%);
+  }
+
+  /* Focus states — accessible */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Scrollbar — subtle, academic */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.50 0.012 250 / 30%);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.50 0.012 250 / 50%);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: oklch(0.70 0.012 245 / 30%);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+}
+
+/* ===== TYPOGRAPHY UTILITIES ===== */
+@layer utilities {
+  /* Editorial display tracking */
+  .tracking-display {
+    letter-spacing: -0.025em;
+  }
+  .tracking-tightest {
+    letter-spacing: -0.035em;
+  }
+
+  /* Numeric / scientific */
+  .font-numeric {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "ss01";
+  }
+
+  /* Subtle text balance for headings */
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Subtle gradient text for hero name */
+  .text-ink-gradient {
+    background: linear-gradient(
+      180deg,
+      oklch(0.18 0.02 250) 0%,
+      oklch(0.25 0.025 255) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .dark .text-ink-gradient {
+    background: linear-gradient(
+      180deg,
+      oklch(0.98 0.005 240) 0%,
+      oklch(0.85 0.01 245) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Hairline border that adapts to theme */
+  .border-hairline {
+    border-width: 0.5px;
+    border-color: var(--line);
+  }
+
+  /* Editorial container */
+  .container-editorial {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 80rem; /* 1280px */
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .container-editorial {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-editorial {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* Bio-signal waveform background */
+  .bg-grid-faint {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  .bg-noise-subtle {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0.025;
+  }
+
+  /* Hide scrollbar for filter chips row */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ===== PRINT STYLES — CV PAGE ===== */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-block {
+    display: block !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+  .container-editorial {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

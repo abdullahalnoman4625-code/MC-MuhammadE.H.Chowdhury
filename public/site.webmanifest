@@ -1,0 +1,17 @@
+{
+  "name": "Dr. Muhammad E. H. Chowdhury — Academic Website",
+  "short_name": "Dr. Chowdhury",
+  "description": "Official academic website of Dr. Muhammad E. H. Chowdhury, Assistant Professor & Program Coordinator of Electrical Engineering, Qatar University.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f1729",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
